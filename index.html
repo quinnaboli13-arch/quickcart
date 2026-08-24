@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickCart - Online Shopping</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        color: #222;
+    }
+
+    header {
+        background: #222;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    nav {
+        background: white;
+        padding: 12px;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav button {
+        border: none;
+        background: none;
+        margin: 0 12px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 30px 20px;
+    }
+
+    h1, h2 {
+        margin-bottom: 10px;
+    }
+
+    .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .product {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .product h3 {
+        margin-top: 0;
+    }
+
+    .price {
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background: #222;
+        color: white;
+    }
+
+    button:hover {
+        opacity: 0.8;
+    }
+
+    .cart {
+        margin-top: 40px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #ddd;
+        padding: 12px 0;
+        gap: 10px;
+    }
+
+    .quantity button {
+        padding: 5px 10px;
+        margin: 0 3px;
+    }
+
+    .remove {
+        background: #b00020;
+    }
+
+    .checkout {
+        margin-top: 30px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin: 7px 0 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .message {
+        margin-top: 15px;
+        padding: 12px;
+        background: #e8f5e9;
+        border-radius: 6px;
+        display: none;
+    }
+
+    footer {
+        text-align: center;
+        padding: 30px;
+        color: #666;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>QuickCart</h1>
+    <p>Simple. Fast. Easy.</p>
+</header>
+
+<nav>
+    <button onclick="goTo('products')">Products</button>
+    <button onclick="goTo('cart')">Cart (<span id="cartCount">0</span>)</button>
+    <button onclick="goTo('checkout')">Checkout</button>
+</nav>
+
+<div class="container">
+
+    <section id="products">
+        <h2>Featured Products</h2>
+
+        <div class="products">
+
+            <div class="product">
+                <h3>🎧 Wireless Headphones</h3>
+                <p>Comfortable wireless headphones for everyday use.</p>
+                <p class="price">₱799</p>
+                <button onclick="addToCart('Wireless Headphones', 799)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <h3>⌨️ Mechanical Keyboard</h3>
+                <p>A reliable keyboard for school and everyday use.</p>
+                <p class="price">₱1,299</p>
+                <button onclick="addToCart('Mechanical Keyboard', 1299)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <h3>🖱️ Wireless Mouse</h3>
+                <p>A simple and reliable mouse for everyday use.</p>
+                <p class="price">₱599</p>
+                <button onclick="addToCart('Wireless Mouse', 599)">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="cart" class="cart">
+        <h2>🛒 Your Cart</h2>
+
+        <div id="cartItems">
+            <p>Your cart is empty.</p>
+        </div>
+
+        <h3>Total: ₱<span id="cartTotal">0</span></h3>
+
+        <button onclick="goToCheckout()">Checkout</button>
+    </section>
+
+    <section id="checkout" class="checkout">
+        <h2>Checkout</h2>
+
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label>Address</label>
+        <input type="text" id="address" placeholder="Enter your address">
+
+        <label>Payment Method</label>
+        <select id="payment">
+            <option value="">Select payment method</option>
+            <option>Cash on Delivery</option>
+            <option>GCash</option>
+        </select>
+
+        <button onclick="placeOrder()">Place Order</button>
+
+        <div class="message" id="message"></div>
+    </section>
+
+</div>
+
+<fo
